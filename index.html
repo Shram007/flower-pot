@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Little Flower Pot</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content glass-panel">
+        <h2>Welcome to Your Garden</h2>
+        <p>Enter your name to start growing!</p>
+        <input
+          type="text"
+          id="usernameInput"
+          placeholder="Your Name"
+          autocomplete="off"
+        />
+        <button id="startGameBtn" class="primary-btn">Start Growing 🌱</button>
+      </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="gameContainer" class="game-container hidden">
+      <header>
+        <h1><span id="playerNameDisplay">Gardener</span>'s Pot</h1>
+        <div class="stats">
+          <span id="plantHeightDisplay">Height: 0cm</span>
+          <span id="moodDisplay">Mood: Happy</span>
+        </div>
+      </header>
+
+      <main class="scene">
+        <div class="plant-container">
+          <div class="flower-pot">
+            <div class="pot-rim"></div>
+            <div class="pot-body">
+              <div class="face">
+                <div class="eyes">
+                  <div class="eye left"></div>
+                  <div class="eye right"></div>
+                </div>
+                <div class="mouth"></div>
+                <div class="cheeks">
+                  <div class="cheek left"></div>
+                  <div class="cheek right"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pot-base"></div>
+          </div>
+
+          <div class="plant" id="plant">
+            <div class="stem"></div>
+            <div class="leaves-container">
+              <!-- Leaves will be added dynamically or shown via CSS -->
+              <div class="leaf left" style="bottom: 10px"></div>
+              <div class="leaf right" style="bottom: 25px"></div>
+            </div>
+            <div class="flower-head">
+              <div class="petals">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+              </div>
+              <div class="center"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div class="controls-area">
+        <button id="waterBtn" class="action-btn">
+          <span class="icon">💧</span> Water Me!
+        </button>
+        <div class="water-tooltip" id="waterTooltip">+ Growth!</div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

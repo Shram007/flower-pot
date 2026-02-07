@@ -1,0 +1,453 @@
+:root {
+  --bg-color: #e0f7fa;
+  --primary-color: #4dd0e1;
+  --accent-color: #ff4081;
+  --text-color: #37474f;
+  --pot-color: #ffab91;
+  --pot-dark: #ff8a65;
+  --plant-green: #66bb6a;
+  --flower-color: #f48fb1;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.5s;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+.modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  transform: scale(1);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-panel h2 {
+  font-family: "Fredoka", sans-serif;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.glass-panel input {
+  width: 100%;
+  padding: 12px;
+  margin: 1.5rem 0;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.glass-panel input:focus {
+  border-color: var(--primary-color);
+}
+
+.primary-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(77, 208, 225, 0.4);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(77, 208, 225, 0.6);
+}
+
+/* Game Container */
+.game-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+.game-container.hidden {
+  display: none;
+  opacity: 0;
+}
+
+header {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.stats {
+  font-size: 0.9rem;
+  color: #888;
+  display: flex;
+  gap: 1rem;
+}
+
+/* Scene & Pot */
+.scene {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* Plant grows from bottom */
+  position: relative;
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+.plant-container {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* Stack pot below plant visually */
+  align-items: center;
+}
+
+.flower-pot {
+  width: 160px;
+  height: 140px;
+  position: relative;
+  z-index: 10;
+}
+
+.pot-rim {
+  width: 180px;
+  height: 30px;
+  background: var(--pot-dark);
+  border-radius: 15px;
+  position: absolute;
+  top: -15px;
+  left: -10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.pot-body {
+  width: 140px;
+  height: 120px;
+  background: var(--pot-color);
+  margin: 0 auto;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  position: relative;
+  overflow: hidden; /* For face containment */
+}
+
+/* Face Styling */
+.face {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.eyes {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 10px;
+}
+
+.eye {
+  width: 12px;
+  height: 12px;
+  background: #4a2c2c;
+  border-radius: 50%;
+  position: relative;
+  animation: blink 4s infinite;
+}
+
+.mouth {
+  width: 20px;
+  height: 10px;
+  border-bottom: 3px solid #4a2c2c;
+  border-radius: 0 0 15px 15px;
+  transition: all 0.3s;
+}
+
+.cheeks {
+  position: absolute;
+  top: 15px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5px;
+  opacity: 0.6;
+}
+
+.cheek {
+  width: 10px;
+  height: 6px;
+  background: #ff5252;
+  border-radius: 50%;
+}
+
+/* Plant Growth */
+.plant {
+  position: relative;
+  bottom: -10px; /* Tuck into pot */
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  z-index: 5;
+  transition: height 0.5s ease-out;
+}
+
+.stem {
+  width: 8px;
+  background: var(--plant-green);
+  height: 0px; /* Grows */
+  max-height: 300px;
+  transition: height 0.5s ease-out;
+  border-radius: 4px;
+}
+
+.leaves-container {
+  position: absolute;
+  bottom: 0;
+  width: 100px;
+  height: 0; /* Follows stem */
+  pointer-events: none;
+}
+
+.leaf {
+  width: 20px;
+  height: 20px;
+  background: var(--plant-green);
+  border-radius: 0 20px 0 20px;
+  position: absolute;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.leaf.left {
+  left: 35px;
+  transform-origin: bottom right;
+}
+.leaf.right {
+  right: 35px;
+  transform-origin: bottom left;
+  border-radius: 20px 0 20px 0;
+}
+
+.flower-head {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  margin-bottom: -5px; /* Connect to stem */
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.petal {
+  width: 25px;
+  height: 40px;
+  background: var(--flower-color);
+  border-radius: 50px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center bottom;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.center {
+  width: 30px;
+  height: 30px;
+  background: #ffeb3b;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* Controls */
+.controls-area {
+  position: relative;
+  align-self: center;
+  margin-bottom: 2rem;
+}
+
+.action-btn {
+  background: #29b6f6;
+  color: white;
+  border: none;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(41, 182, 246, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition:
+    transform 0.1s,
+    box-shadow 0.2s;
+}
+
+.action-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 2px 5px rgba(41, 182, 246, 0.4);
+}
+
+.water-tooltip {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4caf50;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    top 0.5s,
+    opacity 0.5s;
+}
+
+.water-tooltip.show {
+  top: -60px;
+  opacity: 1;
+}
+
+/* Animations & States */
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    height: 12px;
+  }
+  95% {
+    height: 1px;
+  }
+}
+
+/* Moods */
+.flower-pot.happy .mouth {
+  width: 24px;
+  height: 12px;
+  border-radius: 0 0 15px 15px;
+  border-bottom: 3px solid #4a2c2c;
+  border-top: none;
+}
+
+.flower-pot.sad .mouth {
+  width: 20px;
+  height: 10px;
+  border-radius: 15px 15px 0 0;
+  border-top: 3px solid #4a2c2c;
+  border-bottom: none;
+  margin-top: 5px;
+}
+
+.flower-pot.glowing .pot-body {
+  box-shadow: 0 0 20px #ffab91;
+  animation: glow 1s ease-in-out;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0px #ffab91;
+  }
+  50% {
+    box-shadow: 0 0 30px #ffd180;
+  }
+  100% {
+    box-shadow: 0 0 0px #ffab91;
+  }
+}
+
+.flower-head.bloomed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Position Petals */
+.petal.p1 {
+  transform: translate(-50%, -100%) rotate(0deg);
+}
+.petal.p2 {
+  transform: translate(-50%, -100%) rotate(72deg);
+}
+.petal.p3 {
+  transform: translate(-50%, -100%) rotate(144deg);
+}
+.petal.p4 {
+  transform: translate(-50%, -100%) rotate(216deg);
+}
+.petal.p5 {
+  transform: translate(-50%, -100%) rotate(288deg);
+}
